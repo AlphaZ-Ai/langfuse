@@ -200,10 +200,14 @@ services:
       # kit) and persist the resized frames in data/vlm_eval_frames.
       - ${HOME}/.cache/huggingface/hub:/home/appuser/.cache/huggingface/hub
       - ${GADM_EVAL_PATH}/data:/app/data
+      # scenarios, maps and map_generate cases saved from the UI land in the checkout
+      - ${GADM_EVAL_PATH}/benchmarks:/app/benchmarks
     environment:
       BASE_URL: ${BASE_URL}
       TEST_BASE_URL: ${TEST_BASE_URL}
       X_API_KEY: ${X_API_KEY}
+      # Create map -> Outdoor benchmark case: browser map, geocoding, Static Maps preview
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
       # VLM labels tab: HF_TOKEN reads the private kit; LANGFUSE_* for "Push labels to Langfuse".
       HF_TOKEN: ${HF_TOKEN}
       LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY}
